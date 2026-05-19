@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хүслийн Дэнлүү </title>
+  <link rel="stylesheet" href="Style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">хүслийн дэнлүү</a>
+    <div class="nav-links">
+      <a href="#products">Бүтээгдэхүүн</a>
+      <a href="#how-to">Заавар</a>
+      <a href="#order">Захиалга</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products" onclick="closeMobileMenu()">Бүтээгдэхүүн</a>
+    <a href="#how-to" onclick="closeMobileMenu()">Заавар</a>
+    <a href="#order" onclick="closeMobileMenu()">Захиалга</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-particle" style="--x:10%;--y:20%;--s:4px;--d:3s;"></div>
+    <div class="hero-particle" style="--x:25%;--y:70%;--s:2px;--d:5s;"></div>
+    <div class="hero-particle" style="--x:50%;--y:30%;--s:3px;--d:4s;"></div>
+    <div class="hero-particle" style="--x:75%;--y:60%;--s:5px;--d:6s;"></div>
+    <div class="hero-particle" style="--x:90%;--y:15%;--s:2px;--d:3.5s;"></div>
+    <div class="hero-particle" style="--x:60%;--y:85%;--s:4px;--d:7s;"></div>
+    <div class="hero-particle" style="--x:35%;--y:45%;--s:3px;--d:4.5s;"></div>
+    <div class="hero-particle" style="--x:80%;--y:40%;--s:6px;--d:5.5s;"></div>
+    <div class="hero-particle" style="--x:15%;--y:55%;--s:3px;--d:6.5s;"></div>
+    <div class="hero-particle" style="--x:45%;--y:10%;--s:5px;--d:4s;"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-tag animate-in" style="--delay:0.1s"> хүслээ хөөргөөрэй</p>
+    <h1 class="hero-title animate-in" style="--delay:0.3s">
+      мэдрэмжээр<br/>
+      <em>дүүрэн</em><br/>
+      дурсамж
+    </h1>
+    <p class="hero-sub animate-in" style="--delay:0.5s">
+      Хайр, баяр, гуниг, мөрөөдлөө тэнгэрт дамжуулаарай.<br/>
+      гайхалтай дурсамж бүтээ.
+    </p>
+    <div class="hero-actions animate-in" style="--delay:0.7s">
+      <a href="#products" class="btn btn-primary">Бүтээгдэхүүн үзэх</a>
+      <a href="#order" class="btn btn-outline">Одоо захиалах</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Доош гүйлгэ</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feature-item">
+      <span class="feature-dot"></span>
+      <span>Галын тэсвэртэй материал</span>
+    </div>
+    <div class="feature-divider"></div>
+    <div class="feature-item">
+      <span class="feature-dot"></span>
+      <span>Аюулгүй, экологийн цэвэр</span>
+    </div>
+    <div class="feature-divider"></div>
+    <div class="feature-item">
+      <span class="feature-dot"></span>
+      <span>Мартагдашгүй дурсамж</span>
+    </div>
+    <div class="feature-divider"></div>
+    <div class="feature-item">
+      <span class="feature-dot"></span>
+      <span>Хурдан хүргэлт</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section products-section" id="products">
+  <div class="section-header">
+    <p class="section-tag">— Бүтээгдэхүүн</p>
+    <h2 class="section-title">Хүслийн Дэнлүү</h2>
+    <p class="section-sub">Таны хүслийг тэнгэрт хүргэх гоё дэнлүү. Олон өнгийн сонголттой.</p>
+  </div>
+
+  <div class="product-scroll-wrap">
+    <div class="product-scroll" id="productScroll">
+      <div class="product-loading" id="productLoading">
+        <div class="spinner"></div>
+        <p>Бүтээгдэхүүн ачааллаж байна...</p>
+      </div>
+    </div>
+    <button class="scroll-btn scroll-left" id="scrollLeft" aria-label="Зүүн тийш">&#8592;</button>
+    <button class="scroll-btn scroll-right" id="scrollRight" aria-label="Баруун тийш">&#8594;</button>
+  </div>
+
+  <!-- Use Cases -->
+  <div class="use-cases">
+    <div class="use-cases-label">Тохиромжтой үеүд</div>
+    <div class="use-cases-list">
+      <span class="use-tag">Хосуудын уулзалт</span>
+      <span class="use-tag">Найзуудын цуглаан</span>
+      <span class="use-tag">Төрсөн өдөр</span>
+      <span class="use-tag">Баяр ёслол</span>
+      <span class="use-tag">Ганцаардсан агшин</span>
+      <span class="use-tag">Сэтгэл хөдөлсөн мөч</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO -->
+<section class="section how-section" id="how-to">
+  <div class="section-header">
+    <p class="section-tag">— Заавар</p>
+    <h2 class="section-title">Хэрхэн ашиглах вэ?</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Задал</h3>
+      <p class="step-desc">Дэнлүүгээ болгоомжтой задалж, хэлбэрийг нь сайн гарга. дэнлүүг урж болохгүй.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Бэлдэх</h3>
+      <p class="step-desc">Гол төмөрийг эргүүлэн дэгээ болгох дараан лаа байршуул.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Асаах</h3>
+      <p class="step-desc">Дээрээс нь тэгш бариж лааг асаана. Дэнлүү халуун агаараар дүүрэнэ</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Тэнгэрт дамжуул</h3>
+      <p class="step-desc">Дэнлүү бүрэн хөвөх эрч авсны дараа болгоомжтойгоор тэнгэрт дамжуул.</p>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="warning-icon">!</div>
+    <p class="warning-text">
+      <strong>Анхааруулга:</strong> Аюулгүй байдлын үүднээс гал бүрэн тогтворжсоны дараа л дэнлүүгээ нисгээрэй. Ил задгай нээлттэй талбайд ашиглана. Ойн ойролцоо, утасны шугамын доор ашиглахыг хориглоно.
+    </p>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="section video-section" id="video">
+  <div class="section-header">
+    <p class="section-tag">— Видео заавар</p>
+    <h2 class="section-title">Instagram дээрх заавар</h2>
+  </div>
+  <div class="video-embed-wrap">
+    <div class="ig-embed-container">
+      <!-- Instagram Reel Embed -->
+      <div class="ig-embed-container">
+        <blockquote 
+          class="instagram-media" 
+          data-instgrm-permalink="https://www.instagram.com/p/DX7Aq9fTEGj/"
+          data-instgrm-version="14"
+          style="background:#FFF; border:0; border-radius:12px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+        </blockquote>
+        <script async src="//www.instagram.com/embed.js"></script>
+
+        <!-- Fallback if embed fails -->
+        <noscript>
+          <div class="ig-placeholder" style="padding: 3rem 2rem;">
+            <div class="ig-icon" style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
+            <h3 style="color: var(--white); font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem;">Instagram Заавар</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Дэнлүү ашиглах заавар видеог Instagram хуудаснаас үзнэ үү</p>
+            <a href="https://www.instagram.com/p/DX7Aq9fTEGj/" target="_blank" class="btn btn-outline" style="margin-bottom: 0.5rem;">
+              📱 Instagram дээр үзэх →
+            </a>
+          </div>
+        </noscript>
+      </div>
+
+      <!-- Direct link below embed -->
+      <div style="margin-top: 1.5rem; text-align: center;">
+        <a href="https://www.instagram.com/p/DX7Aq9fTEGj/" target="_blank" style="color: var(--orange); font-size: 0.85rem; text-decoration: underline;">
+          📱 Instagram дээр шууд үзэх →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="section order-section" id="order">
+  <div class="section-header">
+    <p class="section-tag">— Захиалга</p>
+    <h2 class="section-title">Захиалга өгөх</h2>
+    <p class="section-sub">Маягтыг бөглөөд захиалгаа өгнө үү. Бид тантай холбогдоно.</p>
+  </div>
+
+  <div class="order-wrap">
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary" id="orderSummary">
+      <h3 class="summary-title">Захиалгын мэдээлэл</h3>
+      <div class="summary-row">
+        <span>Бүтээгдэхүүн</span>
+        <span id="sumProduct">Хүслийн Дэнлүү</span>
+      </div>
+      <div class="summary-row">
+        <span>Өнгө</span>
+        <span id="sumColor">—</span>
+      </div>
+      <div class="summary-row">
+        <span>Тоо хэмжээ</span>
+        <span id="sumQty">1</span>
+      </div>
+      <div class="summary-row">
+        <span>Нэгж үнэ</span>
+        <span id="sumUnitPrice">8,000₮</span>
+      </div>
+      <div class="summary-row">
+        <span>Захиалгын төрөл</span>
+        <span id="sumType">Өөрөө авах</span>
+      </div>
+      <div class="summary-row" id="deliveryFeeRow" style="display:none">
+        <span>Хүргэлтийн төлбөр</span>
+        <span>6,000₮</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row summary-total">
+        <span>Нийт</span>
+        <span id="sumTotal">8,000₮</span>
+      </div>
+      <div class="price-note">
+        <p>1–19 ширхэг: <strong>8,000₮</strong>/ш</p>
+        <p>20+ ширхэг: <strong>6,500₮</strong>/ш</p>
+        <p>Хот доторх хүргэлт: <strong>6,000₮</strong></p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <form class="order-form" id="orderForm" novalidate>
+
+      <div class="form-section-title">Бүтээгдэхүүн сонгох</div>
+
+      <div class="form-group">
+        <label>Өнгө сонгох</label>
+        <div class="color-picker" id="formColorPicker">
+          <p style="color:var(--muted);font-size:0.85rem;">Ачааллаж байна...</p>
+        </div>
+        <span class="field-error" id="colorError"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Тоо хэмжээ</label>
+        <div class="qty-wrap">
+          <button type="button" class="qty-btn" id="qtyMinus">-</button>
+          <input type="number" id="formQty" name="quantity" value="1" min="1" max="999" readonly />
+          <button type="button" class="qty-btn" id="qtyPlus">+</button>
+        </div>
+      </div>
+
+      <div class="form-section-title">Захиалгын төрөл</div>
+      <div class="order-type-tabs">
+        <button type="button" class="type-tab active" data-type="pickup" id="tabPickup">Өөрөө авах</button>
+        <button type="button" class="type-tab" data-type="delivery" id="tabDelivery">Хүргэлт (+6,000₮)</button>
+      </div>
+
+      <!-- PICKUP -->
+      <div class="type-section" id="pickupSection">
+        <div class="map-embed">
+          <a href="https://maps.app.goo.gl/vgiBPdfkXmWUbKsR7" target="_blank" class="map-link-overlay">
+            <div class="map-preview">
+              <div class="map-fallback">
+                <div class="map-icon">🗺️</div>
+                <div class="map-title">Casa Del</div>
+                <div class="map-address">Улаанбаатар хот</div>
+                <div class="map-hint">Google Maps дээр нээх →</div>
+              </div>
+            </div>
+          </a>
+          <p class="map-note">
+            📍 <a href="https://maps.app.goo.gl/vgiBPdfkXmWUbKsR7" target="_blank" style="color:var(--orange);text-decoration:underline;">Google Maps дээр харах →</a>
+            <br>📞 Утас: 94802514 (дэлгэрэнгүй хаяг тантай холбогдоход мэдэгдэнэ)
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="pickupTime">Авах цаг</label>
+          <select id="pickupTime" name="pickupTime">
+            <option value="">Цаг сонгох...</option>
+          </select>
+          <span class="field-error" id="timeError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="pickupPhone">Утасны дугаар</label>
+          <input type="tel" id="pickupPhone" name="phone" placeholder="99XXXXXX" maxlength="8" />
+          <span class="field-error" id="pickupPhoneError"></span>
+        </div>
+      </div>
+
+      <!-- DELIVERY -->
+      <div class="type-section" id="deliverySection" style="display:none">
+        <div class="form-group">
+          <label for="province">Аймаг / Нийслэл</label>
+          <select id="province" name="province">
+            <option value="">Сонгох...</option>
+            <option value="Улаанбаатар">Улаанбаатар</option>
+            <option value="Архангай">Архангай</option>
+            <option value="Баян-Өлгий">Баян-Өлгий</option>
+            <option value="Баянхонгор">Баянхонгор</option>
+            <option value="Булган">Булган</option>
+            <option value="Говь-Алтай">Говь-Алтай</option>
+            <option value="Говьсүмбэр">Говьсүмбэр</option>
+            <option value="Дархан-Уул">Дархан-Уул</option>
+            <option value="Дорноговь">Дорноговь</option>
+            <option value="Дорнод">Дорнод</option>
+            <option value="Дундговь">Дундговь</option>
+            <option value="Завхан">Завхан</option>
+            <option value="Орхон">Орхон</option>
+            <option value="Өвөрхангай">Өвөрхангай</option>
+            <option value="Өмнөговь">Өмнөговь</option>
+            <option value="Сүхбаатар аймаг">Сүхбаатар аймаг</option>
+            <option value="Сэлэнгэ">Сэлэнгэ</option>
+            <option value="Төв">Төв</option>
+            <option value="Увс">Увс</option>
+            <option value="Ховд">Ховд</option>
+            <option value="Хөвсгөл">Хөвсгөл</option>
+            <option value="Хэнтий">Хэнтий</option>
+          </select>
+          <span class="field-error" id="provinceError"></span>
+        </div>
+
+        <div class="form-group" id="districtGroup">
+          <label for="district">Дүүрэг / Сум</label>
+          <select id="district" name="district">
+            <option value="">Эхлээд аймаг сонгоно уу...</option>
+          </select>
+          <span class="field-error" id="districtError"></span>
+        </div>
+
+        <div class="form-group" id="khorooGroup">
+          <label for="khoroo">Хороо</label>
+          <select id="khoroo" name="khoroo">
+            <option value="">Эхлээд дүүрэг сонгоно уу...</option>
+          </select>
+          <span class="field-error" id="khorooError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Дэлгэрэнгүй хаяг</label>
+          <textarea id="address" name="address" rows="3" placeholder="Байр, тоот, тэмдэглэх газар..."></textarea>
+          <span class="field-error" id="addressError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="deliveryPhone">Утасны дугаар</label>
+          <input type="tel" id="deliveryPhone" name="phone" placeholder="99XXXXXX" maxlength="8" />
+          <span class="field-error" id="deliveryPhoneError"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+          <span id="submitText">Захиалга илгээх</span>
+          <span id="submitLoader" class="btn-loader" style="display:none"></span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="nav-logo" style="font-size:1.3rem;">хүслийн дэнлүү</span>
+      <p style="color:var(--muted);margin-top:0.5rem;font-size:0.9rem;">Сэтгэлийн хөдөлгөөнийг тэнгэрт дамжуулаарай.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#products">Бүтээгдэхүүн</a>
+      <a href="#how-to">Заавар</a>
+      <a href="#order">Захиалга</a>
+      <a href="Admin.html">Админ</a>
+    </div>
+    <p class="footer-copy">&copy; 2025 Хүслийн Дэнлүү. Бүх эрх хуулиар хамгаалагдсан.</p>
+  </div>
+</footer>
+
+<script src="App.js"></script>
+</body>
+</html>

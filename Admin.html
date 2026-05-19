@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ — Хүслийн Дэнлүү</title>
+  <link rel="stylesheet" href="Style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Admin-specific styles */
+    .admin-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    .admin-sidebar {
+      width: 240px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+    .admin-sidebar-logo {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    .admin-sidebar-logo h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--white);
+    }
+    .admin-sidebar-logo p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all var(--transition);
+      border-left: 2px solid transparent;
+    }
+    .admin-nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+    .admin-nav-item.active {
+      color: var(--orange);
+      border-left-color: var(--orange);
+      background: rgba(232,100,10,0.06);
+    }
+    .admin-nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+    .admin-main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-header h1 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--white);
+      font-weight: 300;
+    }
+
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--orange);
+      font-weight: 300;
+    }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Table */
+    .admin-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .admin-table-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-table-header h3 {
+      font-size: 1rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    thead tr { background: var(--surface2); }
+    th {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.9rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .copy-btn {
+      padding: 0.25rem 0.6rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+    .copy-btn.copied { background: #1a3a1a; color: #6fcf6f; border-color: #2d6b2d; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-pickup   { background: rgba(232,100,10,0.15); color: var(--orange); }
+    .badge-delivery { background: rgba(41,128,185,0.15); color: #5dade2; }
+
+    .del-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .del-btn:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--muted);
+    }
+    .empty-state p { margin-top: 0.5rem; font-size: 0.9rem; }
+
+    /* Product Management */
+    .product-mgmt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .mgmt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+    .mgmt-card h3 {
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .color-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .color-list-item:last-child { border-bottom: none; }
+    .color-info { display: flex; align-items: center; gap: 0.6rem; }
+    .color-swatch-sm {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .status-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 36px; height: 20px;
+    }
+    .toggle-switch input { display: none; }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 10px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--muted);
+      top: 3px; left: 3px;
+      transition: all var(--transition);
+    }
+    .toggle-switch input:checked + .toggle-slider { background: var(--orange); }
+    .toggle-switch input:checked + .toggle-slider::before {
+      background: var(--white);
+      transform: translateX(16px);
+    }
+
+    /* Pickup Time Settings */
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 0.6rem;
+    }
+    .time-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.8rem;
+      font-size: 0.82rem;
+    }
+    .time-item.enabled { border-color: var(--orange); background: rgba(232,100,10,0.06); color: var(--orange); }
+
+    /* Revenue chart */
+    .revenue-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      height: 150px;
+      padding: 1rem;
+      background: var(--surface2);
+      border-radius: var(--radius);
+      margin-top: 1rem;
+    }
+    .revenue-bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .revenue-bar {
+      width: 100%;
+      background: linear-gradient(to top, var(--red), var(--orange));
+      border-radius: 3px 3px 0 0;
+      min-height: 4px;
+      transition: height 0.6s ease;
+    }
+    .revenue-bar-label { font-size: 0.65rem; color: var(--muted); }
+    .revenue-bar-val { font-size: 0.65rem; color: var(--orange); white-space: nowrap; }
+
+    /* Login overlay */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 360px;
+    }
+    .login-box h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .login-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+    .admin-hamburger { display: none; }
+
+    @media (max-width: 768px) {
+      .admin-sidebar {
+        transform: translateX(-100%);
+      }
+      .admin-sidebar.open {
+        transform: translateX(0);
+      }
+      .admin-main { margin-left: 0; padding: 1rem; }
+      .product-mgmt-grid { grid-template-columns: 1fr; }
+      .admin-hamburger {
+        display: flex;
+        position: fixed;
+        top: 1rem; left: 1rem;
+        z-index: 200;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.5rem;
+        flex-direction: column;
+        gap: 4px;
+        cursor: pointer;
+      }
+      .admin-hamburger span {
+        display: block;
+        width: 20px; height: 1.5px;
+        background: var(--white);
+      }
+    }
+  </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <h2>Нэвтрэх</h2>
+    <p>Админ хэсэгт нэвтрэх нууц үгийг оруулна уу.</p>
+    <div class="form-group">
+      <label for="loginPw">Нууц үг</label>
+      <input type="password" id="loginPw" placeholder="••••••••" />
+      <span class="field-error" id="loginErr"></span>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Нэвтрэх</button>
+  </div>
+</div>
+
+<!-- MOBILE SIDEBAR TOGGLE -->
+<button class="admin-hamburger" id="adminHamburger" onclick="toggleSidebar()">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-logo">
+      <h2>Хүслийн Дэнлүү</h2>
+      <p>Удирдлагын самбар</p>
+    </div>
+    <nav>
+      <div class="admin-nav-item active" onclick="showPanel('orders')">
+        <span class="admin-nav-icon">&#9776;</span> Захиалгууд
+      </div>
+      <div class="admin-nav-item" onclick="showPanel('products')">
+        <span class="admin-nav-icon">&#9670;</span> Бүтээгдэхүүн
+      </div>
+      <div class="admin-nav-item" onclick="showPanel('times')">
+        <span class="admin-nav-icon">&#9679;</span> Авах цаг
+      </div>
+      <div class="admin-nav-item" onclick="showPanel('analytics')">
+        <span class="admin-nav-icon">&#9650;</span> Орлого
+      </div>
+    </nav>
+    <div style="margin-top:auto;padding:1.5rem;">
+      <a href="index.html" class="btn btn-outline" style="width:100%;font-size:0.8rem;">Буцах</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+
+    <!-- ORDERS PANEL -->
+    <div class="admin-panel active" id="panel-orders">
+      <div class="admin-header">
+        <h1>Захиалгууд</h1>
+        <div style="display:flex;gap:0.8rem;align-items:center;">
+          <button class="btn btn-outline" style="font-size:0.78rem;" onclick="loadOrders()">Шинэчлэх</button>
+          <button class="btn btn-outline" style="font-size:0.78rem;border-color:var(--red);color:var(--red);" onclick="deleteOldOrders()">3 хоногоос хуучин устгах</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Нийт захиалга</div>
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-sub">Бүх цаг үеийн</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Өнөөдрийн</div>
+          <div class="stat-value" id="statToday">—</div>
+          <div class="stat-sub">Захиалга</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Нийт орлого</div>
+          <div class="stat-value" id="statRevenue">—</div>
+          <div class="stat-sub">Нийт ₮</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Хүргэлт / Авах</div>
+          <div class="stat-value" id="statTypes">—</div>
+          <div class="stat-sub">Хүргэлт / Авах харьцаа</div>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <div class="admin-table-header">
+          <h3>Захиалгын жагсаалт</h3>
+          <input type="text" id="orderSearch" placeholder="Хайх (утас, дүүрэг...)" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:0.5rem 0.8rem;border-radius:var(--radius);font-size:0.82rem;width:220px;" oninput="filterOrders()" />
+        </div>
+        <div class="table-wrap">
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th>Огноо</th>
+                <th>Өнгө</th>
+                <th>Тоо</th>
+                <th>Утас</th>
+                <th>Дүүрэг</th>
+                <th>Хороо</th>
+                <th>Хаяг</th>
+                <th>Төрөл</th>
+                <th>Нийт</th>
+                <th>Үйлдэл</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="10"><div class="empty-state"><p>Ачааллаж байна...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS PANEL -->
+    <div class="admin-panel" id="panel-products">
+      <div class="admin-header"><h1>Бүтээгдэхүүн удирдах</h1></div>
+      <div class="product-mgmt-grid">
+        <div class="mgmt-card">
+          <h3>Өнгөний жагсаалт</h3>
+          <div id="colorList"></div>
+          <div style="margin-top:1rem;display:flex;gap:0.5rem;">
+            <input type="text" id="newColorName" placeholder="Өнгөний нэр" style="flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:0.5rem 0.8rem;border-radius:var(--radius);font-size:0.85rem;" />
+            <input type="color" id="newColorHex" value="#ff0000" style="width:40px;height:38px;border:1px solid var(--border);background:var(--surface2);border-radius:var(--radius);cursor:pointer;" />
+            <button class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.82rem;" onclick="addColor()">Нэмэх</button>
+          </div>
+        </div>
+        <div class="mgmt-card">
+          <h3>Үнэ тохиргоо</h3>
+          <div class="form-group">
+            <label>Нэгж үнэ (1-19 ш)</label>
+            <input type="number" id="price1" value="8000" />
+          </div>
+          <div class="form-group">
+            <label>Нэгж үнэ (20+ ш)</label>
+            <input type="number" id="price20" value="6500" />
+          </div>
+          <div class="form-group">
+            <label>Хүргэлтийн үнэ</label>
+            <input type="number" id="priceDelivery" value="6000" />
+          </div>
+          <button class="btn btn-primary btn-full" onclick="savePrices()">Хадгалах</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMES PANEL -->
+    <div class="admin-panel" id="panel-times">
+      <div class="admin-header"><h1>Авах цагийн тохиргоо</h1></div>
+      <div class="mgmt-card" style="max-width:600px;">
+        <h3 style="margin-bottom:1rem;">Идэвхтэй цагуудыг сонгоно уу</h3>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">
+          Идэвхтэй цагийг харилцагч захиалгын маягт дээр харж сонгох боломжтой. Идэвхгүй болгосон цаг харагдахгүй.
+        </p>
+        <div class="time-grid" id="timeGrid"></div>
+        <button class="btn btn-primary" style="margin-top:1.5rem;" onclick="saveTimeSettings()">Хадгалах</button>
+      </div>
+    </div>
+
+    <!-- ANALYTICS PANEL -->
+    <div class="admin-panel" id="panel-analytics">
+      <div class="admin-header"><h1>Орлогын тайлан</h1></div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Өнөөдрийн орлого</div>
+          <div class="stat-value" id="revToday">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">7 хоногийн орлого</div>
+          <div class="stat-value" id="revWeek">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Сарын орлого</div>
+          <div class="stat-value" id="revMonth">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Нийт орлого</div>
+          <div class="stat-value" id="revTotal">—</div>
+        </div>
+      </div>
+
+      <div class="mgmt-card" style="margin-top:1.5rem;">
+        <h3>7 хоногийн орлогын график</h3>
+        <div class="revenue-bars" id="revenueBars"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="Admin.js"></script>
+</body>
+</html>

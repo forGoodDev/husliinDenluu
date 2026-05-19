@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>API Debug — Хүслийн Дэнлүү</title>
+  <style>
+    body { font-family: monospace; background: #111; color: #0f0; padding: 20px; }
+    h1 { color: #fff; }
+    .log { margin: 5px 0; padding: 10px; background: #1a1a1a; border-left: 3px solid #0f0; }
+    .error { border-left-color: #f00; color: #f88; }
+    .success { border-left-color: #0f0; }
+    .info { border-left-color: #ff0; color: #ff8; }
+    button { padding: 10px 20px; margin: 5px; cursor: pointer; background: #333; color: #fff; border: 1px solid #555; }
+    button:hover { background: #444; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+  </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+  <h1>🔧 API Debug Tool</h1>
+  <p>Энэ хуудас нь API холболтыг шалгахад тусална.</p>
+
+  <div>
+    <label>API URL: </label>
+    <input type="text" id="apiUrl" value="https://script.google.com/macros/s/AKfycbw0qFXWVi3FlSrt4cktP0r2oeL-ysCggmFRAJHpT4iALez5-M5Za_LL23rXBSffokRg/exec" style="width: 600px; padding: 5px; background: #222; color: #0f0; border: 1px solid #555;">
+  </div>
+
+  <br>
+  <button onclick="testGet()">📥 Test GET (getOrders)</button>
+  <button onclick="testPost()">📤 Test POST (deleteOrder)</button>
+  <button onclick="testPostTextPlain()">📤 Test POST with text/plain</button>
+  <button onclick="clearLog()">🗑️ Clear Log</button>
+
+  <h2>Logs:</h2>
+  <div id="logs"></div>
+
+  <script>
+    function log(msg, type = 'info') {
+      const div = document.createElement('div');
+      div.className = `log ${type}`;
+      div.innerHTML = `<strong>[${new Date().toLocaleTimeString()}]</strong> ${msg}`;
+      document.getElementById('logs').appendChild(div);
+    }
+
+    function clearLog() {
+      document.getElementById('logs').innerHTML = '';
+    }
+
+    async function testGet() {
+      const url = document.getElementById('apiUrl').value + '?action=getOrders';
+      log('Testing GET: ' + url, 'info');
+
+      try {
+        const start = Date.now();
+        const res = await fetch(url);
+        const duration = Date.now() - start;
+
+        log('Status: ' + res.status + ' ' + res.statusText + ' (' + duration + 'ms)', res.ok ? 'success' : 'error');
+        log('Headers: ' + JSON.stringify([...res.headers.entries()]), 'info');
+
+        const text = await res.text();
+        log('Response text: ' + text.substring(0, 500), 'info');
+
+        try {
+          const data = JSON.parse(text);
+          log('Parsed JSON: ' + JSON.stringify(data, null, 2), 'success');
+        } catch (e) {
+          log('JSON parse error: ' + e.message, 'error');
+        }
+      } catch (e) {
+        log('FETCH ERROR: ' + e.message, 'error');
+        log('Error type: ' + e.name, 'error');
+      }
+    }
+
+    async function testPost() {
+      const url = document.getElementById('apiUrl').value;
+      const payload = { action: 'deleteOrder', id: 'test-id-123' };
+
+      log('Testing POST (application/json): ' + url, 'info');
+      log('Payload: ' + JSON.stringify(payload), 'info');
+
+      try {
+        const start = Date.now();
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const duration = Date.now() - start;
+
+        log('Status: ' + res.status + ' ' + res.statusText + ' (' + duration + 'ms)', res.ok ? 'success' : 'error');
+
+        const text = await res.text();
+        log('Response: ' + text, 'info');
+      } catch (e) {
+        log('FETCH ERROR: ' + e.message, 'error');
+      }
+    }
+
+    async function testPostTextPlain() {
+      const url = document.getElementById('apiUrl').value;
+      const payload = { action: 'deleteOrder', id: 'test-id-123' };
+
+      log('Testing POST (text/plain): ' + url, 'info');
+      log('Payload: ' + JSON.stringify(payload), 'info');
+
+      try {
+        const start = Date.now();
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const duration = Date.now() - start;
+
+        log('Status: ' + res.status + ' ' + res.statusText + ' (' + duration + 'ms)', res.ok ? 'success' : 'error');
+
+        const text = await res.text();
+        log('Response: ' + text, 'info');
+      } catch (e) {
+        log('FETCH ERROR: ' + e.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>
